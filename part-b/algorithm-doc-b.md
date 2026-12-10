@@ -52,6 +52,7 @@ $$
 - **Shipping:** \$1.00 × miles to bank
 
 The objective is to minimize total weekly cost
+
 $$
 \text{min WC} =
 \underbrace{\sum_{k \in K} \sum_{(i,j) \in A} \alpha\, t_{ij}\, x_{ijk}}_{\text{Labor}}
