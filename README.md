@@ -21,7 +21,7 @@ The Part A notebook reports route order, route driving time and miles, within-li
 Files:
 
 - [Part A algorithm notebook](part-a/algorithm-a.ipynb)
-- [Part A algorithm plan](part-a/algorithm-plan-a.md)
+- [Part A algorithm document](part-a/algorithm-plan-a.md)
 - [Part A customer document](part-a/customer-document-a.pdf)
 
 ## Part B: Optimized pickup plan
@@ -43,7 +43,7 @@ Because it explores alternative routes and assignments rather than following a f
 
 ### Written Deliverables:
 
-- [Part B algorithm plan](part-b/algorithm-plan-b.md)
+- [Part B mathematical formulation document](part-b/mathematical-formulation-document-b.md)
 - [Part B customer document](part-b/customer-doc-b.md)
 
 ### Code Part I: The Files As Run On Google Colab
