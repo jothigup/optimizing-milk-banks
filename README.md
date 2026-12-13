@@ -41,11 +41,22 @@ The Pyomo model uses binary variables for shipments, pickup days, and route legs
 
 Because it explores alternative routes and assignments rather than following a fixed nearest-depot rule, the Part B plan is the optimized solution to the full planning problem.
 
-Files:
+### Written Deliverables:
 
-- [Part B algorithm notebook](part-b/algorithm-b.ipynb)
 - [Part B algorithm plan](part-b/algorithm-plan-b.md)
 - [Part B customer document](part-b/customer-doc-b.md)
+
+### Code Part I: The Files As Run On Google Colab
+1) **[algorithm-b-first-solver-run.ipynb](part-b/algorithm-b-first-solver-run.ipynb)**: Contains implementation of the mathematical formulation along with a bonus Constraint 9 of day k's driving time >= day k+1's driving time for all k $\in$ K purely for solver runtime purposes (since same sets of routes could be derived except just on different days of the week without this constraint). Data inputs include **Depot Information.xlsx (renamed as Depot_Information.xlsx when run in Google Colab)** and **Driving_Dist_Time.xlsx**. Results for this first 100-min run correspond to **Slide 8** of our Presentation Slide Deck - PART B · OPTIMIZED PLAN · FIRST SOLVER RUN.
+
+
+2) **[algorithm-b-warm-start-run.ipynb](part-b/algorithm-b-warm-start-run.ipynb)**: Version of algorithm-b-first-solver-run.ipynb whose solver is warm started with the results of the first solver run and whose auxiliary variable u is relaxed from nonnegative integers to nonnegative continuous to improve runtime. Data inputs include **Depot Information.xlsx (renamed as Depot_Information.xlsx when run in Google Colab)** and **Driving_Dist_Time.xlsx**. Results for this follow-up 60-min run correspond to **Slide 9** of our Presentation Slide Deck - PART B · OPTIMIZED PLAN · FOLLOW-UP RUN.
+
+3) **[algorithm-b-daily-labor-fuel-costs.ipynb](part-b/algorithm-b-daily-labor-fuel-costs.ipynb)**: Takes the routes produced from algorithm-b-warm-start-run.ipynb **([part_b_warm_start_routes.txt](data/part_b_warm_start_routes.txt))** as additional input to compute the daily labor and fuel costs. Also has data inputs of **Depot Information.xlsx (renamed as Depot_Information.xlsx when run in Google Colab)** and **Driving_Dist_Time.xlsx**. The reason for this additional file is runtime disconnect in Google Colab post-run of algorithm-b-warm-start-run.ipynb.
+
+### Code Part II: The Solver
+Gurobi was used as the solver for our optimization model formulation - accessed through a private free academic license. The following are the steps to be taken to obtain such a free academic license for running the code.
+
 
 ## Data
 
