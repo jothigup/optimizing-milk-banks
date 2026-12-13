@@ -45,18 +45,18 @@ The algorithm makes the same three decisions the case asks of both solutions: wh
 |---|---|---|---|
 | $z_i$ | $\{0, 1\}$, for $i \in D$ | 1 if depot $i$ ships directly to the bank | Given. Pickup vs Shipping |
 | $y_{ik}$ | $\{0, 1\}$, for $i \in D$, $k \in K$ | 1 if depot $i$ is picked up on day $k$ | Records which day serves each depot, so **served once** can be verified |
-| $x_{ijk}$ | $\{0, 1\}$, for $(i, j) \in A$, $k \in K$ | 1 if the day-$k$ route drives directly $i \to j$ | Captures the ordered stops; the same variable Part B uses, so routes compare leg by leg |
+| $x_{ijk}$ | $\{0, 1\}$, for $(i, j) \in A$, $k \in K$ | 1 if the day-$`k`$ route drives directly $i \to j$ | Captures the ordered stops; the same variable Part B uses, so routes compare leg by leg |
 
 ## Objective function
 
 The plan is scored by total weekly collection cost: driver labor plus fuel for every truck leg, plus shipping for every depot that ships.
 
-$$
+```math
 \text{Total weekly cost} =
 \underbrace{\sum_{k \in K} \sum_{(i,j) \in A} \alpha\, t_{ij}\, x_{ijk}}_{\text{Labor: driving minutes} \times \$7.25/60}
 + \underbrace{\sum_{k \in K} \sum_{(i,j) \in A} \beta\, d_{ij}\, x_{ijk}}_{\text{Fuel: miles driven} \times \$2.70/21}
 + \underbrace{\sum_{i \in D} \sigma\, d_{iB}\, z_i}_{\text{Shipping: } \$1.00 \times \text{miles to bank}}
-$$
+```
 
 ## Constraints
 
