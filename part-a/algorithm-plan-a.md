@@ -1,5 +1,18 @@
 # Part A Formulation Write-up: Baseline Collection Plan
 
+## Algorithm Description
+Part A builds a practical collection plan using a manually designed nearest-neighbor routing approach.
+
+Part A builds a practical collection plan using a manually designed **nearest-neighbor** routing approach.
+
+For each weekday, the algorithm:
+
+1. Starts at the milk bank.
+2. Visits the nearest remaining depot in the assigned depot group.
+3. Continues until no depot remains or the 720-minute route limit would be exceeded.
+4. Returns to the milk bank.
+5. Ships a depot directly only when it cannot be included in a truck route under the case rules.
+
 ## Sets and parameters
 
 | Set/Symbol | Definition |
