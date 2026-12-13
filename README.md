@@ -55,7 +55,22 @@ Because it explores alternative routes and assignments rather than following a f
 3) **[algorithm-b-daily-labor-fuel-costs.ipynb](part-b/algorithm-b-daily-labor-fuel-costs.ipynb)**: Takes the routes produced from algorithm-b-warm-start-run.ipynb **([part_b_warm_start_routes.txt](data/part_b_warm_start_routes.txt))** as additional input to compute the daily labor and fuel costs. Also has data inputs of **Depot Information.xlsx (renamed as Depot_Information.xlsx when run in Google Colab)** and **Driving_Dist_Time.xlsx**. The reason for this additional file is runtime disconnect in Google Colab post-run of algorithm-b-warm-start-run.ipynb.
 
 ### Code Part II: The Solver
-Gurobi was used as the solver for our optimization model formulation - accessed through a private free academic license. The following are the steps to be taken to obtain such a free academic license for running the code.
+Gurobi was used as the solver for our optimization model formulation - accessed through a private free academic license. The following are the steps to be taken to obtain such a free academic license for running the code and running the files.
+
+1) Navigate to https://portal.gurobi.com/iam/login/?target=https%3A%2F%2Fportal.gurobi.com%2F
+2) Click Register
+3) Fill in with email, name, country, and state/province as appropriate and go to the next tab
+4) On the next tab, click "Academic" and indicate your university and academic position
+5) Set Password
+6) Go To Licenses
+7) Go To Request
+8) Generate a WLS Academic License
+9) Download the license
+10) Using the downloaded license, extrapolate the values for LICENSEID, WLSACCESSID, and WLSSECRET (for security, store as secrets - especially if on Google Colab)
+11) Run the files mentioned in Code Part I (if running on VS Code, uncomment the # VS Code: commands - if there are any issues with running on VS Code, please do so on Google Colab)
+
+## Required Packages
+Please use the requirements.txt to get access to the required packages for both the Part A and Part B code.
 
 
 ## Data

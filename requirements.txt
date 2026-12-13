@@ -1,0 +1,15 @@
+# Dependencies for the Part B notebooks (Python 3.13)
+
+# Optimization model
+pyomo
+
+# Solver (version used for the Part B runs; needs a Gurobi license)
+gurobipy==14.0.0
+
+# Data loading (openpyxl is what pandas uses to read .xlsx files)
+pandas
+openpyxl
+
+# Running the notebooks outside Google Colab
+jupyterlab
+ipykernel
